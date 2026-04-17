@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSUMOS Y MÁS S.A.S - Pedidos en Línea</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+margin:0;
+padding:0;
+background:#f5f5f5;
+}
+header{
+background:#d62828;
+color:white;
+padding:20px;
+text-align:center;
+}
+.container{
+padding:20px;
+max-width:1000px;
+margin:auto;
+}
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+button{
+background:#d62828;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+input, select{
+width:100%;
+padding:8px;
+margin-top:5px;
+margin-bottom:10px;
+}
+footer{
+text-align:center;
+padding:20px;
+background:#eee;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>INSUMOS Y MÁS S.A.S</h1>
+<p>Pedidos en Línea - Productos de Aseo y Cafetería</p>
+<p>NIT: 901.170.105-1</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Datos del Cliente</h2>
+
+<label>Empresa</label>
+<input type="text" id="empresa">
+
+<label>Nombre Contacto</label>
+<input type="text" id="nombre">
+
+<label>Teléfono</label>
+<input type="text" id="telefono">
+
+<label>Correo</label>
+<input type="email" id="correo">
+
+</div>
+
+<div class="card">
+<h2>Seleccionar Productos</h2>
+
+<select id="producto">
+<option>Detergente Industrial</option>
+<option>Jabón Líquido</option>
+<option>Papel Higiénico</option>
+<option>Toallas de Papel</option>
+<option>Bolsas de Basura</option>
+<option>Café Institucional</option>
+<option>Azúcar</option>
+<option>Mezcladores</option>
+<option>Vasos Desechables</option>
+<option>Ambientadores</option>
+</select>
+
+<label>Cantidad</label>
+<input type="number" id="cantidad" value="1">
+
+<button onclick="agregar()">Agregar Producto</button>
+
+</div>
+
+<div class="card">
+<h2>Pedido</h2>
+<ul id="lista"></ul>
+<button onclick="enviarPedido()">Enviar Pedido</button>
+</div>
+
+</div>
+
+<footer>
+<p>INSUMOS Y MÁS S.A.S</p>
+<p>Email: insumas18@gmail.com</p>
+<p>WhatsApp: 3137200765</p>
+</footer>
+
+<script>
+let pedido = [];
+
+function agregar(){
+let producto = document.getElementById('producto').value;
+let cantidad = document.getElementById('cantidad').value;
+
+pedido.push(producto + " - Cantidad: " + cantidad);
+
+let lista = document.getElementById('lista');
+lista.innerHTML="";
+
+pedido.forEach(item => {
+let li=document.createElement('li');
+li.textContent=item;
+lista.appendChild(li);
+});
+}
+
+function enviarPedido(){
+
+let empresa=document.getElementById('empresa').value;
+let nombre=document.getElementById('nombre').value;
+let telefono=document.getElementById('telefono').value;
+let correo=document.getElementById('correo').value;
+
+let mensaje="Pedido INSUMOS Y MÁS%0A";
+mensaje+="Empresa: "+empresa+"%0A";
+mensaje+="Nombre: "+nombre+"%0A";
+mensaje+="Teléfono: "+telefono+"%0A";
+mensaje+="Correo: "+correo+"%0A%0A";
+
+pedido.forEach(item=>{
+mensaje+=item+"%0A";
+});
+
+window.open("https://wa.me/573137200765?text="+mensaje);
+
+}
+</script>
+
+</body>
+</html>
